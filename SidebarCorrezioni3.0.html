@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      
+      .mainRegola {
+        position: relative;
+        top: 5px;
+        border-radius: 5px;
+        height: 85px;
+        width: 255px;
+        border: 2px;
+        border-style: solid;
+        border-color: #ffcc00;
+      }
+      .mainAzione {
+        position: relative;
+        top: 5px;
+        border-radius: 5px;
+        height: 85px;
+        width: 255px;
+        border: 2px;
+        border-style: solid;
+        border-color: #99ff66; /*#006400;*/
+      }
+
+      
+      .titolo1-class,.titoloOpzionale-class {
+        position: absolute;
+        top: -11px;
+        left: 150px;
+        background-color: white;
+        font-family: 'Arial';
+        font-style: italic;
+        font-size: 15px;
+      }
+      
+      .titoloOpzionale-class {
+        left: 130px;
+      }
+      .contenutocanvas {
+        padding: 8px;
+        top: 10px;
+        left: 5px;
+        font-family: 'Times';
+      }
+      select {
+        float: right;
+      }
+      .inputList {
+        float: right;
+        width: 140px;
+        text-align: right;
+      }
+
+      label {
+        float: left;
+      }
+      .testo{
+        float: right;
+        width: 153px;
+        display: block;
+        margin-left:6px;
+      }
+      .pulsante{
+        position: relative;
+        top: 20px;
+        left: 10px;
+      }
+      .nomeFunzione-class{
+        margin-top: 5px;
+        float: left;
+        display: block;
+      }
+      .titolovalore-class{
+        float: left;
+      }
+      .rigaContenuto-class {
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+
+  <body onLoad='onBodyLoad()'>
+    <div class="mainRegola" id="mainRegola1-div"> <!----- MAIN REGOLA 1 -----------!-->
+      <div class="titolo1-class" id='titoloRegola1Div'> <b>&nbspRegola 1&nbsp</b></div>
+      <div class="contenutocanvas">
+        <div class="rigaContenuto-class"><!-- 1 di 3 righe del contenuto!-->
+          <label for="nomeAttributoRegola1-inputId">Attributo:</label>
+          <input list="nomeAttributoRegola1-dataListId" id="nomeAttributoRegola1-inputId" name="nomeAttributoRegola1-inputName" class="inputList" value="<?=nomeAttributoRegola1?>" onchange="dataListChanged(this)">
+          <datalist id="nomeAttributoRegola1-dataListId">
+            <?for(var i=0; i<intest.length; i++){ ?>
+              <option value="<?=intest[i]?>">
+            <? } ?>
+          </datalist>
+          <br>
+        </div>
+        
+        <div class="rigaContenuto-class"><!-- 2 di 3 righe del contenuto!-->
+          <label for="funzioneRegola1-id">Funzione:</label>
+          <select id="funzioneRegola1-id">
+            <option value="is">is</option>
+            <option value="contains">contains</option>
+            <option value="notContains">not contains</option>
+            <option value="startsWith">starts with</option>
+            <option value="endsWith">ends with</option>
+          </select>
+          <br>
+        </div>
+
+        <div class="rigaContenuto-class"><!-- 3 di 3 righe del contenuto!-->
+          <label for="valoreRegola1-txt">Valore:</label>
+          <input class="testo" type="text" value='<?=valoreRegola1?>' id="valoreRegola1-txt">        
+        </div>
+      </div>
+    </div>
+    <!------------------------------------------- FINE REGOLA 1 --------!-->
+
+    <br>
+
+    <!----------------------------------------- INIZIO REGOLA 2 --------!-->
+    <div class="mainRegola" id="mainRegola2-div">
+      <div class="titoloOpzionale-class" id='titoloRegola2Div'>
+        <input type="checkbox" id="regola2check-id" onchange="checkboxRegola2Clicked()" />
+        <b>Regola 2&nbsp</b>
+      </div>
+      <div class="contenutocanvas">
+        
+        <div class="rigaContenuto-class"><!-- 1 di 3 righe del contenuto!-->
+          <label for="nomeAttributoRegola2-inputId">Attributo:</label>
+          <input list="nomeAttributoRegola2-dataListId" id="nomeAttributoRegola2-inputId" name="nomeAttributoRegola2-inputName" class="inputList" value="<?=nomeAttributoRegola2?>" onchange="dataListChanged(this)">
+          <datalist id="nomeAttributoRegola2-dataListId">
+            <?for(var i=0; i<intest.length; i++){ ?>
+              <option value="<?=intest[i]?>">
+            <? } ?>
+          </datalist>
+          <br>
+        </div>
+        
+        <div class="rigaContenuto-class"><!-- 2 di 3 righe del contenuto!-->
+          <label for="funzioneRegola2-id">Funzione:</label>
+          <select id="funzioneRegola2-id">
+            <option value="is">is</option>
+            <option value="contains">contains</option>
+            <option value="notContains">not contains</option>
+            <option value="startsWith">starts with</option>
+            <option value="endsWith">ends with</option>
+          </select>
+          <br>
+        </div>
+
+        <div class="rigaContenuto-class"><!-- 3 di 3 righe del contenuto!-->
+          <label for="valoreRegola2-txt">Valore:</label>
+          <input class="testo" type="text" value='<?=valoreRegola2?>' id="valoreRegola2-txt">
+        </div>
+      </div>
+    </div>
+    <!----------------------------------------- FINE REGOLA 2 --------!-->
+
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+
+<!----------------------------------------- INIZIO REGOLA 3 --------!-->
+    <div class="mainRegola" id="mainRegola3-div">
+      <div class="titoloOpzionale-class" id='titoloRegola3Div'>
+        <input type="checkbox" id="regola3check-id" onchange="checkboxRegola3Clicked()" />
+        <b>Regola 3&nbsp</b>
+      </div>
+      <div class="contenutocanvas">
+        <div class="rigaContenuto-class"><!------------- 1 di 3 righe del contenuto!-->
+          <label for="nomeAttributoRegola3-inputId">Attributo:</label>
+          <input list="nomeAttributoRegola3-dataListId" id="nomeAttributoRegola3-inputId" name="nomeAttributoRegola3-inputName" class="inputList" value="<?=nomeAttributoRegola2?>" onchange="dataListChanged(this)">
+          <datalist id="nomeAttributoRegola3-dataListId">
+            <?for(var i=0; i<intest.length; i++){ ?>
+              <option value="<?=intest[i]?>">
+            <? } ?>
+          </datalist>
+          <br>
+        </div>
+        
+        <div class="rigaContenuto-class"><!-- 2 di 3 righe del contenuto!-->
+          <label for="funzioneRegola3-id">Funzione:</label>
+          <select id="funzioneRegola3-id">
+            <option value="is">is</option>
+            <option value="contains">contains</option>
+            <option value="notContains">not contains</option>
+            <option value="startsWith">starts with</option>
+            <option value="endsWith">ends with</option>
+          </select>
+          <br>
+        </div>
+
+        <div class="rigaContenuto-class"><!-- 3 di 3 righe del contenuto!-->
+          <label for="valoreRegola3-txt">Valore:</label>
+          <input class="testo" type="text" value='<?=valoreRegola2?>' id="valoreRegola3-txt">
+        </div>
+      </div>
+    </div>
+    <!----------------------------------------- FINE REGOLA 3 --------!-->
+
+    <br>
+
+
+
+
+
+    <!---------------------------------------- INIZIO AZIONE 1 --------!-->
+    <div class="mainAzione" id="mainAzione1-div">
+      <div class="titolo1-class" id='titoloAzione1Div'> <b>&nbspAzione 1&nbsp</b></div>
+      <div class="contenutocanvas">
+        <div class="rigaContenuto-class"><!-- 1 di 3 righe del contenuto!-->
+          <label for="nomeAttributoAzione1-inputId">Attributo:</label>
+          <input list="nomeAttributoAzione1-dataListId" id="nomeAttributoAzione1-inputId" name="nomeAttributoAzione1-inputName" class="inputList" value="<?=nomeAttributoRegola1?>" onchange="dataListChanged(this)">
+          <datalist id="nomeAttributoAzione1-dataListId">
+            <?for(var i=0; i<intest.length; i++){ ?>
+              <option value="<?=intest[i]?>">
+            <? } ?>
+          </datalist>
+          <br>
+        </div>
+        
+        <div class="rigaContenuto-class"><!-- 2 di 3 righe del contenuto!-->
+          <label for="funzioneAzione1-id">Funzione:</label>
+          <select id="funzioneAzione1-id">
+            <option value="become">Become (totale)</option>
+            <option value="replaceFirst">Replace (parziale)</option>
+            <option value="replaceLast">Replace but last</option> 
+          </select>
+          <br>
+        </div>
+
+        <div class="rigaContenuto-class"><!-- 3 di 3 righe del contenuto!-->
+          <label for="valoreAzione1-txt">Valore:</label>
+          <input class="testo" type="text" value='<?=valoreRegola1?>' id="valoreAzione1-txt">
+        </div>
+      </div>
+    </div>
+    <!------------------------------------- FINE AZIONE 1 --------!-->
+
+    <br>
+
+    <!---------------- INIZIO AZIONE 2 --------!-->
+
+    <div class="mainAzione" id="mainAzione2-div">
+      <div class="titoloOpzionale-class" id='titoloAzione2Div'>
+        <input type="checkbox" id="azione2check-id" onchange="checkboxAzione2Clicked()" />
+        <b>Azione 2&nbsp</b>
+      </div>
+      <div class="contenutocanvas">        
+        <div class="rigaContenuto-class"><!-- 1 di 3 righe del contenuto!-->
+          <label for="nomeAttributoAzione2-inputId">Attributo:</label>
+          <input list="nomeAttributoAzione2-dataListId" id="nomeAttributoAzione2-inputId" name="nomeAttributoAzione2-inputName" class="inputList" value="<?=nomeAttributoRegola2?>" onchange="dataListChanged(this)">
+          <datalist id="nomeAttributoAzione2-dataListId">
+            <?for(var i=0; i<intest.length; i++){ ?>
+              <option value="<?=intest[i]?>">
+            <? } ?>
+          </datalist>
+          <br>
+        </div>
+        
+        <div class="rigaContenuto-class"><!-- 2 di 3 righe del contenuto!-->
+          <label for="funzioneAzione2-id">Funzione:</label>
+          <select id="funzioneAzione2-id">
+            <option value="become">Become (totale)</option>
+            <option value="replaceFirst">Replace (parziale)</option>
+            <option value="replaceLast">Replace but last</option> 
+          </select>
+          <br>
+        </div>
+
+        <div class="rigaContenuto-class"><!-- 3 di 3 righe del contenuto!-->
+          <label for="valoreAzione2-txt">Valore:</label>
+          <input class="testo" type="text" value='<?=valoreRegola2?>' id="valoreAzione2-txt">
+        </div>
+      </div>
+    </div>
+    <!---------------- FINE AZIONE 2 --------!-->
+
+    <br>       
+
+
+    <!---------------- INIZIO AZIONE 3 --------!-->
+
+    <div class="mainAzione" id="mainAzione3-div">
+      <div class="titoloOpzionale-class" id='titoloAzione3Div'>
+        <input type="checkbox" id="azione3check-id" onchange="checkboxAzione3Clicked()" />
+        <b>Azione 3&nbsp</b>
+      </div>
+      <div class="contenutocanvas">        
+        <div class="rigaContenuto-class"><!-- 1 di 3 righe del contenuto!-->
+          <label for="nomeAttributoAzione3-inputId">Attributo:</label>
+          <input list="nomeAttributoAzione3-dataListId" id="nomeAttributoAzione3-inputId" name="nomeAttributoAzione3-inputName" class="inputList" value="<?=nomeAttributoRegola2?>" onchange="dataListChanged(this)">
+          <datalist id="nomeAttributoAzione3-dataListId">
+            <?for(var i=0; i<intest.length; i++){ ?>
+              <option value="<?=intest[i]?>">
+            <? } ?>
+          </datalist>
+          <br>
+        </div>
+        
+        <div class="rigaContenuto-class"><!-- 2 di 3 righe del contenuto!-->
+          <label for="funzioneAzione3-id">Funzione:</label>
+          <select id="funzioneAzione3-id">
+            <option value="become">Become (totale)</option>
+            <option value="replaceFirst">Replace (parziale)</option>
+            <option value="replaceLast">Replace but last</option> 
+          </select>
+          <br>
+        </div>
+
+        <div class="rigaContenuto-class"><!-- 3 di 3 righe del contenuto!-->
+          <label for="valoreAzione3-txt">Valore:</label>
+          <input class="testo" type="text" value='<?=valoreRegola2?>' id="valoreAzione3-txt">
+        </div>
+      </div>
+    </div>
+    <!---------------- FINE AZIONE 3 --------!-->
+
+
+
+    <div class="pulsante">
+        <input type="button" value="Salva Regola" onclick="salvaCorrezione(this)" id="salvaButton">
+        <input type="button" value="Ricarica dati" onclick="ricaricaDati(this)" id="ricaricaDatiButton">
+        <br><input type="button" value="Ricarica Sidebar" onclick="riapriSidebar(this)">
+        
+    </div>
+
+
+  <script>
+    var intest = <?=intest?>.split(',');
+    var rowValues = <?=rowValues?>.split(',');
+
+    function onBodyLoad(){
+      // disabilita i riquadri extra
+      checkboxRegola2Clicked();
+      checkboxRegola3Clicked();
+      checkboxAzione2Clicked();
+      checkboxAzione3Clicked();
+    }
+
+    function dataListChanged(inputObj){
+      var value = inputObj.value;
+      var nuovoAttributoIndex = intest.indexOf(value);
+      if (nuovoAttributoIndex > -1){
+        // nomeAttributoAzione1-inputId
+        var inizioNomeIndex = 'nomeAttributo'.length; // 13
+        var fineNomeIndex = inputObj.id.indexOf('-inputId');
+        var quantiCaratteri = fineNomeIndex - inizioNomeIndex;
+        //alert('inputObj.value - ' + value);
+        //alert('inizioNomeIndex - ' + inizioNomeIndex);
+        //alert('fineNomeIndex - ' + fineNomeIndex);
+        var nomeIdentificativo = inputObj.id.substr(inizioNomeIndex, quantiCaratteri);
+        ///alert('nomeIdentificativo - ' + nomeIdentificativo);
+        var inputTxtId = 'valore' + nomeIdentificativo + '-txt';
+        //alert('inputTxtId - ' + inputTxtId);
+        var inputTxtDaModificare = document.getElementById(inputTxtId);
+        inputTxtDaModificare.value = rowValues[nuovoAttributoIndex];
+      }
+    }
+
+    function checkboxRegola2Clicked(){
+      abilitaDisabilita('Regola2');
+    }
+    function checkboxRegola3Clicked(){
+      abilitaDisabilita('Regola3');
+    }
+    function checkboxAzione2Clicked(){
+      abilitaDisabilita('Azione2');
+    }
+    function checkboxAzione3Clicked(){
+      abilitaDisabilita('Azione3');
+    }
+
+    function abilitaDisabilita(nomeRiquadro){
+      var nomeAttributoObj = document.getElementById('nomeAttributo' + nomeRiquadro + '-inputId');
+      var funzioneObj = document.getElementById('funzione' + nomeRiquadro + '-id');
+      var valoreAttributoObj = document.getElementById('valore' + nomeRiquadro + '-txt');
+      // inversione di stato
+      valoreAttributoObj.disabled = !(valoreAttributoObj.disabled);
+      nomeAttributoObj.disabled = !(nomeAttributoObj.disabled);
+      funzioneObj.disabled = !(funzioneObj.disabled);
+
+
+      // cambio il colore a tutto il riquadro, grigio/nero a seconda se disabilitato/abilitato
+      var mainDiv = document.getElementById('main' + nomeRiquadro + '-div');
+      if (nomeAttributoObj.disabled){
+         mainDiv.style.color = 'LightGrey';
+      } else {
+        mainDiv.style.color = 'Black';
+      }
+
+
+      // se mi trovo su un riquadro num.2, devo anche disabilitare/abilitare il num 3
+      var numeroRiquadro = nomeRiquadro.charAt(nomeRiquadro.length -1);
+      if (numeroRiquadro == '2'){
+        nomeRiquadro = nomeRiquadro.replace('2', '3');
+        var idCheckboxDaDisabilitare = (nomeRiquadro.toLowerCase()) + 'check-id'; //'regola2check-id'
+        var checkboxNum3 = document.getElementById(idCheckboxDaDisabilitare);
+        checkboxNum3.disabled = !(checkboxNum3.disabled);
+        if (checkboxNum3.checked){
+          checkboxNum3.checked = false;
+          abilitaDisabilita(nomeRiquadro); // riesegue con il 3 - non dovrebbe creare loop
+          nomeRiquadro = nomeRiquadro.replace('3', '2'); // ritorno com'era per proseguire
+        }
+      }
+    }
+
+
+    function riapriSidebar(pulsanteRicarica){
+      google.script.run.apriSidebarCorrezioni_3_0();
+      pulsanteRicarica.disabled = true;
+    }
+
+
+    function ricaricaDati(pulsanteRicarica){
+      google.script.run.withSuccessHandler(completaRicarica).ricaricaSidebarCorrezioni_3_0(intest.length);
+      pulsanteRicarica.disabled = true;
+    }
+    function completaRicarica(datiRicarica){
+      var activeIntestIndex = datiRicarica.activeIntestIndex;
+      rowValues = datiRicarica.rowValues; // STATIC
+
+      var datalistRegola1 = document.getElementById('nomeAttributoRegola1-inputId');
+      var datalistRegola2 = document.getElementById('nomeAttributoRegola2-inputId');
+      var datalistAzione1 = document.getElementById('nomeAttributoAzione1-inputId');
+      var datalistAzione2 = document.getElementById('nomeAttributoAzione2-inputId');
+      var datalistAzione3 = document.getElementById('nomeAttributoAzione3-inputId');
+
+      datalistRegola1.value = intest[activeIntestIndex];
+      datalistRegola2.value = intest[activeIntestIndex +1];
+      datalistAzione1.value = intest[activeIntestIndex];
+      datalistAzione2.value = intest[activeIntestIndex +1];
+      datalistAzione3.value = intest[activeIntestIndex +1];
+
+      dataListChanged(datalistRegola1);
+      dataListChanged(datalistRegola2);
+      dataListChanged(datalistAzione1);
+      dataListChanged(datalistAzione2);
+      dataListChanged(datalistAzione3);
+      // alert('prova 4');
+      datalistRegola1.focus();
+      // alert('prova 5');
+      document.getElementById('ricaricaDatiButton').disabled = false;
+      // alert('prova 6');
+    }
+    
+    function salvaCorrezione(salvaButton){
+      var regola1 = {};
+      var regola2 = {};
+      var regola3 = {};
+      var azione1 = {};
+      var azione2 = {};
+      var azione3 = {};
+
+      regola1.nomeAttributo = document.getElementById('nomeAttributoRegola1-inputId').value;
+      regola1.funzione = document.getElementById('funzioneRegola1-id').value;
+      regola1.valoreAttributo = document.getElementById('valoreRegola1-txt').value;
+
+      // -------------------------    PRENDO I DATI DELLA REGOLA 2 ------------
+      if (document.getElementById('regola2check-id').checked){
+        regola2.nomeAttributo = document.getElementById('nomeAttributoRegola2-inputId').value;
+        regola2.funzione = document.getElementById('funzioneRegola2-id').value;
+        regola2.valoreAttributo = document.getElementById('valoreRegola2-txt').value;
+      } else {  // NO REGOLA 2
+        regola2.nomeAttributo = '';
+        regola2.funzione = '';
+        regola2.valoreAttributo = '';
+      }
+      // -------------------------    PRENDO I DATI DELLA REGOLA 3 ------------
+      if (document.getElementById('regola3check-id').checked){
+        regola3.nomeAttributo = document.getElementById('nomeAttributoRegola3-inputId').value;
+        regola3.funzione = document.getElementById('funzioneRegola3-id').value;
+        regola3.valoreAttributo = document.getElementById('valoreRegola3-txt').value;
+      } else {  // NO REGOLA 3
+        regola3.nomeAttributo = '';
+        regola3.funzione = '';
+        regola3.valoreAttributo = '';
+      }
+
+
+      azione1.nomeAttributo = document.getElementById('nomeAttributoAzione1-inputId').value;
+      azione1.funzione = document.getElementById('funzioneAzione1-id').value;
+      azione1.valoreAttributo = document.getElementById('valoreAzione1-txt').value;
+
+      if (document.getElementById('azione2check-id').checked){
+        azione2.nomeAttributo = document.getElementById('nomeAttributoAzione2-inputId').value;
+        azione2.funzione = document.getElementById('funzioneAzione2-id').value;
+        azione2.valoreAttributo = document.getElementById('valoreAzione2-txt').value;
+      } else { // NO AZIONE 2
+        azione2.nomeAttributo = '';
+        azione2.funzione = '';
+        azione2.valoreAttributo = '';
+      }
+      if (document.getElementById('azione3check-id').checked){
+        azione3.nomeAttributo = document.getElementById('nomeAttributoAzione3-inputId').value;
+        azione3.funzione = document.getElementById('funzioneAzione3-id').value;
+        azione3.valoreAttributo = document.getElementById('valoreAzione3-txt').value;
+      } else { // NO AZIONE 3
+        azione3.nomeAttributo = '';
+        azione3.funzione = '';
+        azione3.valoreAttributo = '';
+      }
+      //alert('salvaCorrezione → 6');
+      /* alert(regola1.nomeAttributo);
+      alert(regola1.funzione);
+      alert(regola1.valoreAttributo); */
+      google.script.run.withSuccessHandler(confermaInserimento).salvaNuovaCorrezione_3_0(regola1, regola2, regola3, azione1, azione2, azione3);
+      //alert('salvaCorrezione → 7');
+      salvaButton.disabled = true;
+      //alert('salvaCorrezione → 8');
+      google.script.host.editor.focus();
+      //alert('salvaCorrezione → 9');
+    }    
+
+    function confermaInserimento(esito){
+      if (!esito){
+        alert('Inserimento non riuscito');
+      } else {
+        document.getElementById('salvaButton').disabled = false;
+      }
+    }
+  </script>
+  </body>
+</html>

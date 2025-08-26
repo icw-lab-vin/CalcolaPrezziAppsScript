@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <base target="_top">
+  <style>
+    /* Il tuo CSS completo */
+    .id-link {
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .id-link:hover {
+      text-decoration: underline;
+    }
+
+    table {
+      min-width: 720px;
+      border-collapse: collapse;
+    }
+
+    table tr,
+    table td {
+      text-align: center;
+      padding-top: 5px;
+      vertical-align: middle;
+    }
+
+    td {
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+
+    tr:not(:first-child) td:not(:last-child) {
+      border-right: 1px solid black;
+    }
+
+    tr.data-row td:nth-child(2) {
+      padding-left: 2px;
+      padding-right: 2px;
+      width: 100px;
+      box-sizing: border-box;
+    }
+
+    .intest {
+      font-weight: bold;
+      font-size: 90%;
+    }
+
+    .prezzo-trovato-value {
+      width: 60px;
+      text-align: center;
+    }
+
+    input[value='n.d.'].prezzo-trovato-value {
+      border: none;
+      font-size: 80%;
+      font-weight: bold;
+      background-color: transparent;
+    }
+
+    input.prezzo-trovato-value:not([value='n.d.']) {
+      border: 1px solid #ccc;
+      font-size: 100%;
+      font-weight: normal;
+      background-color: #ffffff;
+    }
+
+    .action-select {
+      width: 100%;
+      padding: 2px;
+      box-sizing: border-box;
+    }
+
+    .log-div {
+      font-size: 75%;
+      text-align: left;
+      word-wrap: break-word;
+    }
+
+    .riga-nuova-regola td:not(:first-child) {
+      padding-left: 35px;
+    }
+
+    tr.riga-nuova-regola td:first-child {
+      border-right: none;
+    }
+
+    tr.riga-nuova-regola td:nth-child(2) {
+      border-right: 1px solid black;
+    }
+
+    tr.riga-nuova-regola td {
+      border-bottom: 1px solid black;
+    }
+
+    td div.nuova-regola-div {
+      margin: 0px 0px 5px -5px;
+      padding: 3px 5px 3px 5px;
+      background-color: #fdffa5;
+      font-size: 90%;
+      border-radius: 5px;
+      float: left;
+      min-width: 650px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nuova-regola-div div {
+      border-radius: 3px;
+    }
+
+    .nuova-regola-div div[contentEditable="true"] {
+      background-color: #ffffff;
+      border: 0.3px solid #ddd;
+      padding: 1px 3px;
+      min-width: 20px;
+    }
+
+    .differenza-prezzo-div {
+      min-width: 30px;
+      text-align: right;
+    }
+
+    .inverti-button {
+      background-color: rgb(253, 255, 118);
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 13px;
+      width: 25px;
+      border: 1px solid #ccc;
+      padding: 1px;
+    }
+
+    .inverti-button:hover {
+      background-color: rgb(254, 255, 168);
+      font-weight: bolder;
+    }
+
+    .freccia90gradi {
+      position: relative;
+      top: 0px;
+      left: 0px;
+      font-size: 21px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .nuova-regola-div input[type='checkbox'] {
+      margin: 0;
+      height: 11px;
+    }
+
+    .nuova-regola-div label {
+      margin-left: -2px;
+      margin-right: 10px;
+    }
+
+    .nuova-regola-button {
+      margin-left: auto;
+    }
+
+    input[type="button"],
+    button {
+      padding: 2px 8px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      background-color: #f0f0f0;
+    }
+
+    input[type="button"]:hover,
+    button:hover {
+      background-color: #e0e0e0;
+      border-color: #bbb;
+    }
+
+    input[type="button"]:disabled,
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+      background-color: #eee;
+    }
+
+    /* Stile per il box degli avvisi */
+    .warnings-box {
+      margin-top: 15px;
+      padding: 10px;
+      border: 1px solid #f0ad4e;
+      border-radius: 5px;
+      background-color: #fcf8e3;
+      color: #8a6d3b;
+      font-size: 90%;
+    }
+
+    .warnings-box h4 {
+      margin: 0 0 8px 0;
+      padding: 0;
+    }
+
+    .warnings-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+
+<body onload="onPageLoad()">
+  <div> Salva prezzi su: <a target="_blank"
+      href="https://docs.google.com/spreadsheets/d/<?=inventSpreadId?>/edit#gid=<?=inventSheetId?>">
+      <?=inventSpreadName?>,
+      <?=inventSheetName?>
+    </a> <br> </div>
+
+  <table id="risultato-table">
+    <span id="caratteriFrecceSalvati" data-scambiochar="&#x21C6;" data-destrachar="&#x279C;" hidden></span>
+    <tbody>
+      <tr class="intest">
+        <td>Esegui</td>
+        <td>Azione</td>
+        <td>Prezzo att.</td>
+        <td>Prezzo new</td>
+        <td id="identifier-attribute-name">S/N</td>
+        <td>Marca</td>
+        <td>Modello</td>
+        <td>Log</td>
+      </tr>
+
+      <? for (var r=0; r<results.length; r++) { var risultato = results[r]; ?>
+      <tr class="data-row" id="data-row-<?=risultato.identifier?>" data-id="<?=risultato.identifier?>">
+        <td><button class="esegui-button" onclick="eseguiAzione(this)">Esegui</button></td>
+        <td>
+          <select class="action-select" id="action-select-<?=risultato.identifier?>">
+            <? if (risultato.isPrezzoTrovato) { ?>
+              <option value="apply_price" selected>Applica prezzo</option>
+            <? } else { ?>
+              <option value="apply_price">Applica prezzo</option>
+              <option value="show_details" selected>Vedi dettagli</option>
+            <? } ?>
+            <option value="memorizza_prodotto">Memorizza Prodotto</option>
+            <option value="delete_price">Cancella prezzo</option>
+          </select>
+        </td>
+        <td>
+          <?= risultato.prezzoAttuale ?>
+        </td>
+        <td><input class="prezzo-trovato-value" type="text" id="price-input-<?=risultato.identifier?>" value="<?= risultato.isPrezzoTrovato ? risultato.prezzo.toFixed(2) : 'n.d.' ?>" oninput="stylePriceInput(this)" onblur="handlePriceInputBlur(this)" />
+        </td>
+        <td>
+          <div>
+            <?=risultato.identifier?>
+          </div>
+        </td>
+        <td>
+          <div>
+            <?=risultato.marca?>
+          </div>
+        </td>
+        <td>
+          <div>
+            <?=risultato.modello?>
+          </div>
+        </td>
+        <td>
+          <div class="log-div">
+            <?!= risultato.log ?>
+          </div>
+        </td>
+      </tr>
+      <? if (!risultato.isPrezzoTrovato) { ?>
+      <tr class="riga-nuova-regola" id="nuova-regola-row-<?=risultato.identifier?>" data-id="<?=risultato.identifier?>"
+        hidden>
+        <td> <span class="freccia90gradi">&#x21AA</span> </td>
+        <td></td>
+        <td></td>
+        <td colspan="5">
+          <div class="nuova-regola-div">
+            <span>'<span id='nome-attributo-<?=risultato.identifier?>'><?=risultato.diffAttributoName?></span>'<b>?</b>&nbsp;</span>
+            <div class="valore-minore-div" id='valore-minore-div-<?=risultato.identifier?>' contentEditable="true">
+              <?=risultato.diffValoreRicerca?>
+            </div><input type="button" class="inverti-button" title="Scambia valori" tabindex="0" id='inverti-button-<?=risultato.identifier?>' onclick="invertiClicked(this)" value="&#x279C;" onmouseover="invertiMouseOver(this)" onmouseout="invertiMouseOut(this)">
+            <div class="valore-maggiore-div" id="valore-maggiore-div-<?=risultato.identifier?>" contentEditable="true">
+              <?=risultato.diffValoreMigliore?>
+            </div><span>&nbsp;=&nbsp;</span>
+            <div class="differenza-prezzo-div" id="diff-value-<?=risultato.identifier?>" contentEditable="true">0.0
+            </div>
+            <span class="diffType" id="diffType-<?=risultato.identifier?>"><?=risultato.diffTypeChar?></span><input type="checkbox" id="check-equivalenza-<?=risultato.identifier?>" onchange="equivalenzaCheckClicked(this)"><label for="check-equivalenza-<?=risultato.identifier?>">Equivalenti</label><input type="button" class='nuova-regola-button' value="Salva variante" id='salva-button-<?=risultato.identifier?>' onclick="salvaNuovaRegolaClicked(this)">
+          </div>
+        </td>
+      </tr>
+      <? } ?>
+      <? } ?>
+    </tbody>
+  </table>
+
+  <div id="warnings-container"></div>
+
+  <script>
+    var _categoria = <?!= JSON.stringify(_categoria) ?>;
+    var _sovrascritturaAbilitata = <?= _sovrascritturaAbilitata ?>;
+    var warnings = JSON.parse(<?!= warnings ?>);
+
+    function onPageLoad() {
+      // Mostra gli avvisi se ce ne sono
+      const warningsContainer = document.getElementById('warnings-container');
+      if (warnings && warnings.length > 0) {
+        let warningsHtml = '<div class="warnings-box"><h4>⚠️ Avvisi di Coerenza Dati:</h4><ul>';
+        warnings.forEach(w => {
+          warningsHtml += `<li>${w}</li>`;
+        });
+        warningsHtml += '</ul></div>';
+        warningsContainer.innerHTML = warningsHtml;
+      }
+      // Chiama la tua funzione originale
+      bodyOnLoad();
+    }
+
+    // --- IL RESTO DEL TUO JAVASCRIPT ORIGINALE E COMPLETO ---
+    function bodyOnLoad() { abilitaTabulazioneInverti(); document.querySelectorAll("input.prezzo-trovato-value[value='n.d.']").forEach(input => stylePriceInput(input)); }
+    function abilitaTabulazioneInverti() { document.addEventListener('keydown', function (e) { if (e.key === 'Tab' || e.keyCode === 9) { var currentActive = document.activeElement; if (!currentActive) return; var targetButton = null; if (e.shiftKey) { var prevSibling = currentActive.previousElementSibling; if (currentActive.classList.contains('inverti-button') && !(prevSibling && prevSibling.classList.contains('inverti-button'))) { currentActive.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-destrachar"); } } else { var nextElement = null; var focusable = Array.from(document.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')); var currentIndex = focusable.indexOf(currentActive); if (currentIndex > -1 && currentIndex + 1 < focusable.length) { nextElement = focusable[currentIndex + 1]; } if (nextElement && nextElement.classList.contains('inverti-button')) { targetButton = nextElement; targetButton.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-scambiochar"); } if (currentActive.classList.contains('inverti-button') && targetButton !== currentActive) { currentActive.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-destrachar"); } } } }); document.querySelectorAll('.inverti-button').forEach(button => { button.addEventListener('focus', function () { this.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-scambiochar"); }); button.addEventListener('blur', function () { this.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-destrachar"); }); }); }
+    function eseguiAzione(button) { var tr = button.closest('tr'); if (!tr) return; var deviceId = tr.getAttribute('data-id'); if (!deviceId) { console.error("ID dispositivo non trovato sulla riga."); alert("Errore: ID dispositivo non trovato."); return; } var actionSelect = tr.querySelector('td:nth-child(2) select.action-select'); var prezzoInput = tr.querySelector('td:nth-child(4) input.prezzo-trovato-value'); if (!actionSelect || !prezzoInput) { console.error("Select azione o Input prezzo non trovati per device ID:", deviceId); alert("Errore interno: controlli azione/prezzo non trovati."); return; } var selectedAction = actionSelect.value; console.log("Esegui azione:", selectedAction, "per ID:", deviceId); var identifierName = document.getElementById('identifier-attribute-name').innerHTML; var invSpreadID = '<?=inventSpreadId?>'; var invSheetName = '<?=inventSheetName?>'; switch (selectedAction) { case 'apply_price': var prezzoValueStr = prezzoInput.value.trim().replace(',', '.'); var prezzoValueNum = Number(prezzoValueStr); if (isNaN(prezzoValueNum) || prezzoValueStr === 'n.d.' || prezzoValueStr === '') { alert('Impossibile applicare il prezzo. Inserire un valore numerico valido.'); return; } var nuovoPrezzo = { identifierName: identifierName, identifierValue: deviceId, prezzoValue: prezzoValueNum, invSpreadID: invSpreadID, invSheetName: invSheetName }; button.disabled = true; prezzoInput.disabled = true; actionSelect.disabled = true; google.script.run.withSuccessHandler(function() { onSavePriceSuccess(button, prezzoInput, actionSelect); }).withFailureHandler(function(error) { onSavePriceFailure(error, button, prezzoInput, actionSelect); }).salvaNuovoPrezzoScript(nuovoPrezzo, _sovrascritturaAbilitata); break; case 'memorizza_prodotto': const functionName = "memorizzaProdotto" + _categoria; console.log(`Eseguo: ${functionName} con S/N: ${deviceId}`); button.disabled = true; actionSelect.disabled = true; google.script.run.withSuccessHandler(function(msg) { console.log(msg); button.textContent = "FATTO"; tr.style.backgroundColor = '#d9edf7'; }).withFailureHandler(function(err) { alert("Errore durante la memorizzazione: " + err.message); button.disabled = false; actionSelect.disabled = false; })[functionName](deviceId); break; case 'show_details': toggleDetailsRow(deviceId); break; case 'delete_price': if (confirm("Sei sicuro di voler cancellare il prezzo per " + deviceId + "?")) { var identifiers = { identifierName: identifierName, identifierValue: deviceId, invSpreadID: invSpreadID, invSheetName: invSheetName }; button.disabled = true; prezzoInput.disabled = true; actionSelect.disabled = true; google.script.run.withSuccessHandler(function() { onDeletePriceSuccess(button, prezzoInput, actionSelect); }).withFailureHandler(function(error) { onDeletePriceFailure(error, button, prezzoInput, actionSelect); }).cancellaPrezzoScript(identifiers); } break; default: alert("Azione non riconosciuta: " + selectedAction); } }
+    function toggleDetailsRow(deviceId) { var nuovaRegolaRowId = 'nuova-regola-row-' + deviceId; var nuovaRegolaRow = document.getElementById(nuovaRegolaRowId); if (!nuovaRegolaRow) { console.error("Riga dettagli non trovata per ID:", deviceId); return; } nuovaRegolaRow.hidden = !nuovaRegolaRow.hidden; console.log("Visibilità riga dettagli per", deviceId, ":", !nuovaRegolaRow.hidden); }
+    function stylePriceInput(inputElement) { const currentValue = inputElement.value; if (currentValue === 'n.d.') { inputElement.style.border = 'none'; inputElement.style.fontSize = '80%'; inputElement.style.fontWeight = 'bold'; inputElement.style.backgroundColor = 'transparent'; } else { inputElement.style.border = '1px solid #ccc'; inputElement.style.fontSize = '100%'; inputElement.style.fontWeight = 'normal'; inputElement.style.backgroundColor = '#ffffff'; } }
+    function handlePriceInputBlur(inputElement) { const currentValue = inputElement.value.trim(); if (currentValue === '') { inputElement.value = 'n.d.'; stylePriceInput(inputElement); console.log("Input lasciato vuoto, resettato a n.d."); } }
+    function onSavePriceSuccess(eseguiButton, inputElement, selectElement) { console.log("Prezzo salvato con successo!"); eseguiButton.disabled = true; inputElement.disabled = true; selectElement.disabled = true; var tr = eseguiButton.closest('tr'); if (tr) tr.style.backgroundColor = '#dff0d8'; }
+    function onSavePriceFailure(error, eseguiButton, inputElement, selectElement) { console.error("Errore salvataggio prezzo:", error); alert("Errore salvataggio prezzo: " + error.message); if (eseguiButton) eseguiButton.disabled = false; if (inputElement) inputElement.disabled = false; if (selectElement) selectElement.disabled = false; }
+    function onDeletePriceSuccess(eseguiButton, inputElement, selectElement) { console.log("Prezzo cancellato con successo!"); eseguiButton.disabled = true; selectElement.disabled = true; inputElement.value = 'n.d.'; stylePriceInput(inputElement); inputElement.disabled = true; var tr = eseguiButton.closest('tr'); if (tr) tr.style.backgroundColor = '#fcf8e3'; }
+    function onDeletePriceFailure(error, eseguiButton, inputElement, selectElement) { console.error("Errore cancellazione prezzo:", error); alert("Errore cancellazione prezzo: " + error.message); if (eseguiButton) eseguiButton.disabled = false; if (inputElement) inputElement.disabled = false; if (selectElement) selectElement.disabled = false; }
+    function invertiMouseOver(button) { if (document.activeElement !== button) { button.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-scambiochar"); } }
+    function invertiMouseOut(button) { if (document.activeElement !== button) { button.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-destrachar"); } }
+    function invertiClicked(scambiaDiv) { var deviceId = getDeviceIDByElementId_(scambiaDiv.id); var valoreMinoreDiv = document.getElementById('valore-minore-div-' + deviceId); var valoreMaggioreDiv = document.getElementById('valore-maggiore-div-' + deviceId); var valoreMinore = valoreMinoreDiv.textContent; var valoreMaggiore = valoreMaggioreDiv.textContent; var valoretmp = valoreMinore; valoreMinoreDiv.textContent = valoreMaggiore; valoreMaggioreDiv.textContent = valoretmp; }
+    function equivalenzaCheckClicked(checkbox) { var deviceId = getDeviceIDByElementId_(checkbox.id); var div = document.getElementById("diff-value-" + deviceId); var salvaButton = document.getElementById("salva-button-" + deviceId); if (!div || !salvaButton) return; if (checkbox.checked) { div.dataset.originalValue = div.textContent; div.contentEditable = false; div.textContent = '0.0'; div.style.backgroundColor = '#eee'; salvaButton.value = 'Salva equivalenza'; } else { div.contentEditable = true; div.textContent = div.dataset.originalValue || '0.0'; div.style.backgroundColor = '#ffffff'; salvaButton.value = 'Salva variante'; } }
+    function getDeviceIDByElementId_(elementId) { if (!elementId) return null; var indexOfLastMinus = elementId.lastIndexOf('-'); return indexOfLastMinus === -1 ? elementId : elementId.substring(indexOfLastMinus + 1); }
+    function salvaNuovaRegolaClicked(button) { var deviceId = getDeviceIDByElementId_(button.id); var nomeAttributoElem = document.getElementById('nome-attributo-' + deviceId); var valoreMinoreElem = document.getElementById('valore-minore-div-' + deviceId); var valoreMaggioreElem = document.getElementById('valore-maggiore-div-' + deviceId); var checkEquivalenzaElem = document.getElementById('check-equivalenza-' + deviceId); var tipoDiffElem = document.getElementById('diffType-' + deviceId); var importoDiffElem = document.getElementById('diff-value-' + deviceId); if (!nomeAttributoElem || !valoreMinoreElem || !valoreMaggioreElem || !checkEquivalenzaElem || !tipoDiffElem || !importoDiffElem) { alert("Errore interno: Elementi regola mancanti."); return; } var nomeAttributo = nomeAttributoElem.textContent.trim(); var valoreMinore = valoreMinoreElem.textContent.trim(); var valoreMaggiore = valoreMaggioreElem.textContent.trim(); var isEquivalenza = checkEquivalenzaElem.checked; var tipoDiffChar = tipoDiffElem.textContent.trim().charAt(0); var importoDiffText = importoDiffElem.textContent.trim().replace(',', '.'); if (!valoreMinore || !valoreMaggiore) { alert("Errore: Valori minore/maggiore non vuoti."); return; } if (valoreMinore === valoreMaggiore) { alert("Attenzione: Valori identici."); } var importoDiff = Number(importoDiffText); if (!isEquivalenza && isNaN(importoDiff)) { alert("Errore: Importo differenza non valido."); return; } if (isEquivalenza) { importoDiff = 0.0; } var tipoRegola = isEquivalenza ? 'equivalenza' : 'variante'; var nuovaRegola = { nomeAttributo: nomeAttributo, valoreMinore: valoreMinore, valoreMaggiore: valoreMaggiore, importoDiff: importoDiff, tipoDiffChar: tipoDiffChar, isEquivalenza: isEquivalenza, tipoRegola: tipoRegola, categoria: _categoria }; console.log("Salvataggio regola:", nuovaRegola); button.disabled = true; google.script.run.withSuccessHandler(function () { onSaveRuleSuccess(button); }).withFailureHandler(function (error) { onSaveRuleFailure(error, button); }).salvaNuovaRegolaScript(nuovaRegola); }
+    function onSaveRuleSuccess(button) { console.log("Regola salvata!"); button.value = "Salvato!"; var td = button.closest('td'); if (td) { var divRegola = td.querySelector('.nuova-regola-div'); if (divRegola) { divRegola.style.backgroundColor = '#dff0d8'; divRegola.style.border = '1px solid #d6e9c6'; } } }
+    function onSaveRuleFailure(error, button) { console.error("Errore salvataggio regola:", error); alert("Errore salvataggio regola: " + error.message); if (button) button.disabled = false; }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    table tr,
+    table td {
+      text-align: center;
+    }
+
+    td {
+      /* margin: 0px 50px 0px 5px;*/
+      padding-left: 3px;
+      padding-right: 3px;
+    }
+
+
+    tr td:not(:last-child) {
+      border-right: 1px solid black;
+    }
+
+    .intest {
+      font-weight: bold;
+      font-size: 90%;
+    }
+  </style>
+</head>
+
+<body>
+  <?!=testoPremessa?>
+  <table>
+    <tr class="intest">
+      <td>ID</td>
+      <td>attributo da controllare</td>
+      <td>(num. riga / valore1)</td>
+      <td>(num. riga / valore2)</td>
+    </tr>
+    <? for (var i=0; i<idDuplicatiArray.length; i++) { ?>
+    <tr class="rigaRisultato" data-id="<?=idDuplicatiArray?>">
+      <td>
+        <?=idDuplicatiArray[i]?>
+      </td>
+      <td>
+        <?=nomeAttibutoArray[i]?>
+      </td>
+      <td>
+        <?=numRiga1Array[i]?>: '<?=valore1Array[i]?>'
+      </td>
+      <td>
+        <?=numRiga2Array[i]?>: '<?=valore2Array[i]?>'
+      </td>
+    </tr>
+    <? } ?>
+    <!-- for !-->
+
+    <!--
+        <tr class="rigaRisultato" data-id="L277A">
+            <td>
+                L277A
+            </td>
+            <td>
+                Risoluzione
+            </td>
+            <td>
+                11: 1600x800
+            </td>
+            <td>
+                26: 1920x1080
+            </td>
+        </tr>
+        !-->
+  </table>
+  <?!=testoConclusione?>
+</body>
+
+
+</html>

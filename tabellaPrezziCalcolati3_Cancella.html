@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* --- Il tuo CSS originale + modifiche precedenti --- */
+        table {
+            min-width: 670px;
+        }
+
+        table tr,
+        table td {
+            text-align: center;
+            padding-top: 5px;
+        }
+
+        td {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        tr:not(:first-child) td:not(:last-child) {
+            border-right: 1px solid black;
+        }
+
+
+        .intest {
+            font-weight: bold;
+            font-size: 90%;
+        }
+
+
+        .prezzo-trovato-value {
+            width: 60px;
+            text-align: center;
+            /* Stili base, verranno sovrascritti da JS per 'n.d.' */
+            border: 1px solid #ccc;
+            font-size: 100%;
+            font-weight: normal;
+            background-color: #ffffff;
+            color: black;
+            padding: 1px 2px; /* Aggiusta padding */
+            box-sizing: border-box; /* Include padding nel width */
+        }
+        /* Stile specifico per quando il valore è 'xx' */
+        input.prezzo-trovato-value[data-is-delete='true'] {
+            font-weight: bold;
+            color: red;
+            border-color: red;
+        }
+
+
+        .log-div {
+            font-size: 75%;
+            text-align: left;
+            max-width: 250px;
+            word-wrap: break-word;
+        }
+
+        .riga-nuova-regola td:not(:first-child) {
+            padding-left: 35px;
+        }
+
+        tr.riga-nuova-regola td:first-child {
+            border-right: none;
+        }
+
+        tr.riga-nuova-regola td {
+            border-bottom: 1px solid black;
+        }
+
+        td div.nuova-regola-div {
+            margin: 0px 0px 5px -5px;
+            padding: 3px 5px 3px 5px;
+            background-color: #fdffa5;
+            font-size: 90%;
+            border-radius: 5px;
+            float: left;
+            min-width: 600px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+         /* Stile per la riga nuova regola quando salvata con successo */
+         td div.nuova-regola-div[data-saved='true'] {
+             background-color: #dff0d8;
+             border: 1px solid #d6e9c6;
+         }
+
+        .nuova-regola-div div {
+            border-radius: 3px;
+        }
+
+        .nuova-regola-div div[contentEditable="true"] {
+            background-color: #ffffff;
+            border: 0.3px solid #ddd;
+            padding: 1px 3px;
+            min-width: 20px;
+        }
+         /* Stile per div differenza prezzo quando non editabile (equivalenza) */
+         .nuova-regola-div div[contentEditable="false"].differenza-prezzo-div {
+              background-color: #eee;
+         }
+
+        .differenza-prezzo-div {
+            min-width: 30px;
+            text-align: right;
+        }
+
+        .inverti-button {
+            background-color: rgb(253, 255, 118);
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+            width: 25px;
+            border: 1px solid #ccc;
+            padding: 1px;
+        }
+
+        .inverti-button:hover {
+            background-color: rgb(254, 255, 168);
+            font-weight: bolder;
+        }
+
+        .freccia90gradi {
+            position: relative;
+            top: -8px;
+            left: 16px;
+            font-size: 21px;
+        }
+
+        .nuova-regola-div input[type='checkbox'] {
+            margin: 0;
+            height: 11px;
+        }
+        .nuova-regola-div label {
+            margin-left: -2px;
+            margin-right: 10px;
+            user-select: none; /* Impedisce selezione testo label */
+        }
+
+        .nuova-regola-button {
+           margin-left: auto;
+        }
+
+        /* Stili generici per pulsanti */
+        input[type="button"] {
+            padding: 2px 8px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            background-color: #f0f0f0;
+            white-space: nowrap; /* Evita che il testo vada a capo */
+        }
+        input[type="button"]:hover {
+            background-color: #e0e0e0;
+            border-color: #bbb;
+        }
+        input[type="button"]:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+            background-color: #eee;
+        }
+         /* Pulsante Vedi/Nascondi */
+        .resolve-button {
+             /* background-color: #ffecec; */
+        }
+         /* Pulsante Applica (originale o modificato) */
+        .apply-button {
+            /* background-color: #e8fce8; */
+        }
+         /* Pulsante Cancella */
+         .delete-button {
+              background-color: #f2dede; /* Sfondo rosso chiaro */
+              border-color: #ebccd1;
+              color: #a94442; /* Testo rosso scuro */
+         }
+         .delete-button:hover {
+              background-color: #ebcccc;
+              border-color: #e4b9c0;
+         }
+         /* Pulsante Salvato/Applicato/Cancellato (dopo successo) */
+        .saved-button {
+             background-color: #dff0d8; /* Verde chiaro */
+             border-color: #d6e9c6;
+             color: #3c763d;
+             cursor: default; /* Cursore normale, non più cliccabile */
+             opacity: 1; /* Opacità piena anche se disabilitato */
+        }
+
+
+    </style>
+</head>
+
+<body onload="bodyOnLoad()">
+    <div>
+        Salva prezzi su:
+        <a
+            target="_blank" href="https://docs.google.com/spreadsheets/d/<?=inventSpreadId?>/edit#gid=<?=inventSheetId?>">
+            <?=inventSpreadName?>, <?=inventSheetName?>
+        </a>
+        <br>
+    </div>
+
+    <table id="risultato-table">
+        <span id="caratteriFrecceSalvati" data-scambiochar="&#x21C6;" data-destrachar="&#x279C;" hidden></span>
+        <tbody>
+            <tr class="intest">
+                <td>Prezzo</td>
+                <td>Azione</td>
+                <td id="identifier-attribute-name">S/N</td>
+                <td>Marca</td>
+                <td>Modello</td>
+                <td>Log</td>
+            </tr>
+
+             <? // Inizio ciclo for sui risultati
+             for (var r=0; r<results.length; r++) {
+                var risultato = results[r];
+                // Assicuriamo che 'identifier' sia sempre presente per data-id
+                var identifier = risultato.identifier || ('id_mancante_' + r);
+                if (risultato.isPrezzoTrovato){ // CASO 1: Prezzo Trovato
+             ?>
+                <tr class="prezzo-trovato-row" id="prezzo-trovato-row-<?=identifier?>" data-id="<?=identifier?>">
+                    <td>
+                        <input type="text" class="prezzo-trovato-value" id='prezzo-trovato-value-<?=identifier?>' value="<?=risultato.prezzo?>" data-id="<?=identifier?>" />
+                    </td>
+                    <td>
+                        <input type="button" value="Applica" class="apply-button" id='applica-button-<?=identifier?>' onclick="applicaPrezzo(this)">
+                    </td>
+                    <td><div><?=identifier?></div></td>
+                    <td><div><?=risultato.marca?></div></td>
+                    <td><div><?=risultato.modello?></div></td>
+                    <td><div class="log-div"><?!=risultato.log?></div></td>
+                </tr>
+             <?
+                } else { // CASO 2: Prezzo NON Trovato (n.d.)
+             ?>
+                <tr class="prezzo-non-risolto-row" id="table-row-<?=identifier?>" data-id="<?=identifier?>">
+                    <td>
+                        <input class="prezzo-trovato-value" type="text" value="n.d." data-id="<?=identifier?>">
+                    </td>
+                    <td>
+                        <input type="button" value="Vedi" class="resolve-button" onclick="risolviClicked(this)">
+                    </td>
+                    <td><div><?=identifier?></div></td>
+                    <td><div><?=risultato.marca?></div></td>
+                    <td><div><?=risultato.modello?></div></td>
+                    <td><div class="log-div"><?!=risultato.log?></div></td>
+                </tr>
+                <tr class="riga-nuova-regola" id="nuova-regola-row-<?=identifier?>" data-id="<?=identifier?>" hidden>
+                    <td>
+                        <span class="freccia90gradi">&#x21AA</span>
+                    </td>
+                    <td colspan="5">
+                        <div class="nuova-regola-div">
+                            <span>'<span id='nome-attributo-<?=identifier?>'><?=risultato.diffAttributoName?></span>'<b>?</b>&nbsp;</span>
+                            <div class="valore-minore-div" id='valore-minore-div-<?=identifier?>' contentEditable="true"><?=risultato.diffValoreRicerca?></div>
+                            <input type="button" class="inverti-button" title="Scambia valori" tabindex="0"
+                                id='inverti-button-<?=identifier?>' onclick="invertiClicked(this)" value="&#x279C;"
+                                onmouseover="invertiMouseOver(this)" onmouseout="invertiMouseOut(this)">
+                            <div class="valore-maggiore-div" id="valore-maggiore-div-<?=identifier?>" contentEditable="true"><?=risultato.diffValoreMigliore?></div>
+                            <span>&nbsp;=&nbsp;</span>
+                            <div class="differenza-prezzo-div" id="diff-value-<?=identifier?>" contentEditable="true">0.0</div>
+                            <span class="diffType" id="diffType-<?=identifier?>"><?=risultato.diffTypeChar?></span>
+                            <input type="checkbox" id="check-equivalenza-<?=identifier?>" onchange="equivalenzaCheckClicked(this)">
+                            <label for="check-equivalenza-<?=identifier?>">Equivalenti</label>
+                            <input type="button" class='nuova-regola-button' value="Salva variante" id='salva-button-<?=identifier?>' onclick="salvaNuovaRegolaClicked(this)">
+                        </div>
+                    </td>
+                </tr>
+             <?
+                } // FINE else
+             } // FINE ciclo for r
+             ?>
+
+        </tbody>
+    </table>
+
+<script>
+  var _categoria = <?!= JSON.stringify(_categoria) ?>;
+  var _sovrascritturaAbilitata = <?= _sovrascritturaAbilitata ?>;
+
+  function bodyOnLoad() {
+      abilitaTabulazioneInverti();
+      applyInitialInputStyles(); // Applica stili iniziali e attacca listener agli input
+  }
+
+  // Funzione abilitaTabulazioneInverti (invariata rispetto all'ultima versione)
+  function abilitaTabulazioneInverti() {
+      document.addEventListener('keydown', function (e) {
+          if (e.key === 'Tab' || e.keyCode === 9) {
+              var currentActive = document.activeElement;
+              if (!currentActive) return;
+              var targetButton = null;
+              if (e.shiftKey) {
+                  var prevSibling = currentActive.previousElementSibling;
+                  if (currentActive.classList.contains('inverti-button') && !(prevSibling && prevSibling.classList.contains('inverti-button'))) {
+                     currentActive.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-destrachar");
+                  }
+              } else {
+                  var nextElement = null;
+                  var focusable = Array.from(document.querySelectorAll('button, [href], input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])'));
+                  var currentIndex = focusable.indexOf(currentActive);
+                  if (currentIndex > -1 && currentIndex + 1 < focusable.length) {
+                      nextElement = focusable[currentIndex + 1];
+                  }
+                  if (nextElement && nextElement.classList.contains('inverti-button')) {
+                      targetButton = nextElement;
+                      targetButton.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-scambiochar");
+                  }
+                  if (currentActive.classList.contains('inverti-button') && targetButton !== currentActive) {
+                      currentActive.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-destrachar");
+                  }
+              }
+          }
+      });
+       document.querySelectorAll('.inverti-button').forEach(button => {
+           button.addEventListener('focus', function() { this.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-scambiochar"); });
+           button.addEventListener('blur', function() { this.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-destrachar"); });
+       });
+  }
+
+  // Applica stili iniziali e attacca listener oninput
+  function applyInitialInputStyles() {
+      document.querySelectorAll('input.prezzo-trovato-value').forEach(input => {
+          handleManualPriceInput(input, true); // Chiama subito per applicare stile iniziale
+          // Attacca listener (rimuove l'attributo oninput dall'HTML)
+          input.removeEventListener('input', handleInputEvent); // Rimuovi listener precedenti se ricarichi
+          input.addEventListener('input', handleInputEvent);
+      });
+  }
+  // Funzione wrapper per l'evento input
+  function handleInputEvent() {
+      handleManualPriceInput(this, false); // 'false' indica che non è la chiamata iniziale
+  }
+
+
+  /* NUOVA/MODIFICATA: gestisce l'input manuale nel campo prezzo */
+  function handleManualPriceInput(inputElement, isInitialCall = false) {
+      const rawValue = inputElement.value.trim();
+      const lowerCaseValue = rawValue.toLowerCase();
+      const valueWithDot = rawValue.replace(',', '.');
+
+      const actionCell = inputElement.parentNode.nextElementSibling;
+      if (!actionCell) return;
+      const button = actionCell.querySelector('input[type="button"]');
+      if (!button) return;
+      // Non cambiare stato se il bottone è già "Salvato", "Applicato!", "Cancellato" ecc.
+      if (button.dataset.finalState === 'true' && !isInitialCall) return;
+
+      const row = inputElement.closest('tr');
+      const deviceId = row.getAttribute('data-id');
+
+      // --- Logica di Transizione Stato ---
+      if (lowerCaseValue === 'xx') {
+          // Stato -> Cancella
+          inputElement.dataset.isDelete = 'true'; // Per stile CSS
+          styleInputAsNormal(inputElement); // Rimuove stile n.d. se presente
+
+          button.value = 'Cancella';
+          button.onclick = function() { cancellaPrezzo(this); };
+          button.disabled = false;
+          button.className = 'delete-button'; // Imposta classe delete
+          button.dataset.finalState = 'false'; // Resetta stato finale
+
+          hideNuovaRegolaRow(deviceId);
+
+      } else {
+          inputElement.dataset.isDelete = 'false'; // Rimuove stato delete per CSS
+          const isNumeric = valueWithDot !== '' && !isNaN(parseFloat(valueWithDot)) && isFinite(valueWithDot);
+
+          if (isNumeric) {
+              // Stato -> Applica
+              styleInputAsNormal(inputElement);
+              button.value = 'Applica';
+              button.onclick = function() { applicaPrezzo(this); };
+              button.disabled = false;
+              button.className = 'apply-button manual-apply-button';
+              button.dataset.finalState = 'false';
+
+              hideNuovaRegolaRow(deviceId);
+
+          } else {
+              // Stato -> Vedi (o invalido)
+              var targetValue = rawValue === '' ? 'n.d.' : rawValue;
+              if (rawValue === '') inputElement.value = 'n.d.'; // Forza 'n.d.' se vuoto
+
+              styleInputAsNd(inputElement); // Applica stile 'n.d.' se il valore è 'n.d.'
+
+              button.value = 'Vedi';
+              button.onclick = function() { risolviClicked(this); };
+              button.disabled = false;
+              button.className = 'resolve-button';
+              button.dataset.finalState = 'false';
+
+              // Nascondi riga regola solo se non siamo nella chiamata iniziale
+              if (!isInitialCall) hideNuovaRegolaRow(deviceId);
+          }
+      }
+  }
+
+  // Helper per nascondere riga nuova regola
+  function hideNuovaRegolaRow(deviceId) {
+      if (!deviceId) return;
+      const nuovaRegolaRowId = 'nuova-regola-row-' + deviceId;
+      const nuovaRegolaRow = document.getElementById(nuovaRegolaRowId);
+      if (nuovaRegolaRow && !nuovaRegolaRow.hidden) {
+           nuovaRegolaRow.hidden = true;
+           // Trova il pulsante 'Nascondi' associato e rimettilo a 'Vedi'
+            const triggerButton = document.querySelector(`.resolve-button[onclick*="risolviClicked"][data-row-id="${deviceId}"]`) || // Trova il bottone associato se possibile (ipotizzando un data attribute)
+                                    document.querySelector(`#table-row-${deviceId} .resolve-button`); // Altrimenti cerca nella riga
+            if (triggerButton && triggerButton.value === 'Nascondi') {
+                 triggerButton.value = 'Vedi';
+            }
+      }
+  }
+
+  // Helpers per stile input (leggermente modificate per usare dataset)
+  function styleInputAsNd(inputElement) {
+       if(inputElement.value === 'n.d.') {
+          inputElement.style.border = 'none';
+          inputElement.style.fontSize = '80%';
+          inputElement.style.fontWeight = 'bold';
+          inputElement.style.backgroundColor = 'transparent';
+       } else {
+           styleInputAsNormal(inputElement); // Applica normale se non è 'n.d.'
+       }
+       // Rimuovi stile delete se presente
+        inputElement.dataset.isDelete = 'false';
+  }
+  function styleInputAsNormal(inputElement) {
+      inputElement.style.border = '1px solid #ccc';
+      inputElement.style.fontSize = '100%';
+      inputElement.style.fontWeight = 'normal';
+      inputElement.style.backgroundColor = '#ffffff';
+      // Rimuovi stile delete se presente
+      inputElement.dataset.isDelete = 'false';
+  }
+
+
+  /* Funzione applicaPrezzo (invariata rispetto all'ultima versione) */
+  function applicaPrezzo(button) {
+      var tr = button.closest('tr');
+      if (!tr) return;
+      var deviceId = tr.getAttribute('data-id');
+       if (!deviceId) { deviceId = getDeviceIDByElementId_(button.id); }
+       if (!deviceId) { console.error("ID dispositivo non trovato."); alert("Errore: ID dispositivo non trovato."); return; }
+
+      var prezzoInput = tr.querySelector('td:first-child input.prezzo-trovato-value');
+      if (!prezzoInput) return;
+      var prezzoValue = prezzoInput.value.trim().replace(',', '.');
+
+      var identifierName = document.getElementById('identifier-attribute-name').innerHTML;
+      var invSpreadID = '<?=inventSpreadId?>';
+      var invSheetName = '<?=inventSheetName?>';
+
+      prezzoValue = Number(prezzoValue);
+      if (isNaN(prezzoValue)) {
+          alert('Il prezzo inserito ("' + prezzoInput.value + '") non è un numero valido.');
+          return;
+      }
+
+      var nuovoPrezzo = { identifierName, identifierValue: deviceId, prezzoValue, invSpreadID, invSheetName };
+      console.log("Salvataggio prezzo per:", deviceId, "Valore:", prezzoValue);
+      button.disabled = true;
+
+      google.script.run
+          .withSuccessHandler(function() { onSavePriceSuccess(button, prezzoInput); })
+          .withFailureHandler(function(error) { onSavePriceFailure(error, button); })
+          .salvaNuovoPrezzoScript(nuovoPrezzo, _sovrascritturaAbilitata);
+  }
+
+  function onSavePriceSuccess(button, inputElement) {
+     console.log("Prezzo salvato con successo!");
+     button.value = "Applicato!";
+     button.disabled = true;
+     button.className = 'saved-button'; // Applica stile salvato
+     button.dataset.finalState = 'true'; // Marca stato finale
+     inputElement.disabled = true;
+  }
+
+  function onSavePriceFailure(error, button) {
+      console.error("Errore durante il salvataggio del prezzo:", error);
+      alert("Errore durante il salvataggio del prezzo: " + error.message);
+      if(button) button.disabled = false; // Riabilita se fallisce
+  }
+
+  /* NUOVA FUNZIONE: Cancella Prezzo */
+  function cancellaPrezzo(button) {
+      var tr = button.closest('tr');
+      if (!tr) return;
+      var deviceId = tr.getAttribute('data-id');
+       if (!deviceId) { deviceId = getDeviceIDByElementId_(button.id); } // Fallback
+       if (!deviceId) { console.error("ID dispositivo non trovato per cancellazione."); alert("Errore: ID dispositivo non trovato."); return; }
+
+       // Messaggio di conferma
+       if (!confirm('Sei sicuro di voler cancellare il prezzo per il dispositivo ' + deviceId + '?\nATTENZIONE: Questa azione potrebbe essere irreversibile.')) {
+           return; // L'utente ha annullato
+       }
+
+      var identifierName = document.getElementById('identifier-attribute-name').innerHTML;
+      var invSpreadID = '<?=inventSpreadId?>';
+      var invSheetName = '<?=inventSheetName?>';
+
+      var datiCancellazione = { identifierName, identifierValue: deviceId, invSpreadID, invSheetName };
+
+      console.log("Cancellazione prezzo per:", deviceId);
+      button.disabled = true; // Disabilita subito
+
+      // Assumiamo che la funzione server si chiami 'cancellaPrezzoScript'
+      google.script.run
+          .withSuccessHandler(function() { onDeletePriceSuccess(button, tr); })
+          .withFailureHandler(function(error) { onDeletePriceFailure(error, button); })
+          .cancellaPrezzoScript(datiCancellazione);
+  }
+
+  function onDeletePriceSuccess(button, row) {
+      console.log("Prezzo cancellato con successo!");
+      button.value = "Cancellato";
+      button.disabled = true;
+      button.className = 'saved-button'; // Usa stile salvato anche per cancellato
+      button.dataset.finalState = 'true';
+
+      var prezzoInput = row.querySelector('td:first-child input.prezzo-trovato-value');
+      if (prezzoInput) {
+          prezzoInput.value = "n.d.";
+          styleInputAsNd(prezzoInput);
+          prezzoInput.disabled = true;
+      }
+  }
+
+  function onDeletePriceFailure(error, button) {
+      console.error("Errore durante la cancellazione del prezzo:", error);
+      alert("Errore durante la cancellazione del prezzo: " + error.message);
+      if (button) button.disabled = false; // Riabilita se fallisce
+  }
+
+
+  /* Funzione risolviClicked (invariata rispetto all'ultima versione) */
+  function risolviClicked(button) {
+      var tr = button.closest('tr');
+      if (!tr) return;
+      var deviceId = tr.getAttribute("data-id");
+      if (!deviceId) return;
+      var nuovaRegolaRowId = 'nuova-regola-row-' + deviceId;
+      var nuovaRegolaRow = document.getElementById(nuovaRegolaRowId);
+      if (!nuovaRegolaRow) return;
+      var isHidden = nuovaRegolaRow.hidden;
+      nuovaRegolaRow.hidden = !isHidden;
+      if(button.classList.contains('resolve-button')) {
+          button.value = nuovaRegolaRow.hidden ? 'Vedi' : 'Nascondi';
+      }
+  }
+
+  // --- Funzioni inverti*, equivalenzaCheckClicked, getDeviceIDByElementId_, salvaNuovaRegolaClicked, onSaveRule* ---
+  // --- (Invariate rispetto alla versione precedente, assicurati di averle incluse nel tuo script) ---
+
+   function invertiMouseOver(button) { if(document.activeElement !== button) { button.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-scambiochar"); } }
+   function invertiMouseOut(button) { if(document.activeElement !== button) { button.value = document.getElementById('caratteriFrecceSalvati').getAttribute("data-destrachar"); } }
+   function invertiClicked(scambiaDiv) { /* ... codice originale ... */
+        var deviceId = getDeviceIDByElementId_(scambiaDiv.id);
+        var valoreMinoreDiv = document.getElementById('valore-minore-div-' + deviceId);
+        var valoreMaggioreDiv = document.getElementById('valore-maggiore-div-' + deviceId);
+        var valoreMinore = valoreMinoreDiv.textContent;
+        var valoreMaggiore = valoreMaggioreDiv.textContent;
+        var valoretmp = valoreMinore;
+        valoreMinoreDiv.textContent = valoreMaggiore;
+        valoreMaggioreDiv.textContent = valoretmp;
+    }
+
+    function equivalenzaCheckClicked(checkbox) { /* ... codice originale ... */
+        var deviceId = getDeviceIDByElementId_(checkbox.id);
+        var div = document.getElementById("diff-value-" + deviceId);
+        var salvaButton = document.getElementById("salva-button-" + deviceId);
+        if (!div || !salvaButton) return;
+
+        if (checkbox.checked) {
+            div.dataset.originalValue = div.textContent;
+            div.contentEditable = false;
+            div.textContent = '0.0';
+            div.style.backgroundColor = '#eee';
+            salvaButton.value = 'Salva equivalenza';
+        } else {
+            div.contentEditable = true;
+            div.textContent = div.dataset.originalValue || '0.0';
+            div.style.backgroundColor = '#ffffff';
+            salvaButton.value = 'Salva variante';
+        }
+     }
+
+    function getDeviceIDByElementId_(elementId) { /* ... codice originale ... */
+        if (!elementId) return null;
+        var indexOfLastMinus = elementId.lastIndexOf('-');
+        return indexOfLastMinus === -1 ? elementId : elementId.substring(indexOfLastMinus + 1);
+     }
+
+    function salvaNuovaRegolaClicked(button) { /* ... codice originale con validazione e gestori ... */
+        var deviceId = getDeviceIDByElementId_(button.id);
+        var nomeAttributoElem = document.getElementById('nome-attributo-' + deviceId);
+        var valoreMinoreElem = document.getElementById('valore-minore-div-' + deviceId);
+        var valoreMaggioreElem = document.getElementById('valore-maggiore-div-' + deviceId);
+        var checkEquivalenzaElem = document.getElementById('check-equivalenza-' + deviceId);
+        var tipoDiffElem = document.getElementById('diffType-' + deviceId);
+        var importoDiffElem = document.getElementById('diff-value-' + deviceId);
+        if (!nomeAttributoElem || !valoreMinoreElem || !valoreMaggioreElem || !checkEquivalenzaElem || !tipoDiffElem || !importoDiffElem) { alert("Errore interno: Elementi regola mancanti. ID: " + deviceId); return; }
+
+        var nomeAttributo = nomeAttributoElem.textContent.trim();
+        var valoreMinore = valoreMinoreElem.textContent.trim();
+        var valoreMaggiore = valoreMaggioreElem.textContent.trim();
+        var isEquivalenza = checkEquivalenzaElem.checked;
+        var tipoDiffChar = tipoDiffElem.textContent.trim().charAt(0);
+        var importoDiffText = importoDiffElem.textContent.trim().replace(',', '.');
+        if (!valoreMinore || !valoreMaggiore) { alert("Errore: Valori (minore/maggiore) non possono essere vuoti."); return; }
+        if (valoreMinore === valoreMaggiore) { alert("Attenzione: I due valori sono identici."); /* Considera interruzione */ }
+
+        var importoDiff = Number(importoDiffText);
+        if (!isEquivalenza && isNaN(importoDiff)) { alert("Errore: L'importo della differenza deve essere un numero valido."); return; }
+        if (isEquivalenza) { importoDiff = 0.0; }
+
+        var tipoRegola = isEquivalenza ? 'equivalenza' : 'variante';
+        var nuovaRegola = { nomeAttributo, valoreMinore, valoreMaggiore, importoDiff, tipoDiffChar, isEquivalenza, tipoRegola, categoria: _categoria };
+
+        console.log("Salvataggio regola:", nuovaRegola);
+        button.disabled = true;
+
+        google.script.run
+            .withSuccessHandler(function() { onSaveRuleSuccess(button); })
+            .withFailureHandler(function(error) { onSaveRuleFailure(error, button); })
+            .salvaNuovaRegolaScript(nuovaRegola);
+     }
+
+    function onSaveRuleSuccess(button) { /* ... codice originale ... */
+        console.log("Regola salvata con successo!");
+        button.value = "Salvato!";
+        button.disabled = true;
+        button.className = 'saved-button';
+        button.dataset.finalState = 'true';
+        var td = button.closest('td');
+        if(td) {
+            var divRegola = td.querySelector('.nuova-regola-div');
+            if(divRegola) divRegola.dataset.saved = 'true'; // Per stile CSS
+        }
+    }
+
+    function onSaveRuleFailure(error, button) { /* ... codice originale ... */
+        console.error("Errore durante il salvataggio della regola:", error);
+        alert("Errore durante il salvataggio della regola: " + error.message);
+        if(button) button.disabled = false;
+    }
+
+</script>
+
+</body>
+</html>

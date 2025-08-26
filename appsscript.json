@@ -1,0 +1,26 @@
+{
+  "timeZone": "Europe/Rome",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "dependencies": {
+    "libraries": [
+      {
+        "userSymbol": "MySheets",
+        "libraryId": "1bioodLdqJfOn7JMA5Pja6KEUdEisK6CxaUzrMJ1uacqv7ra4yWrx06s5",
+        "version": "0",
+        "developmentMode": true
+      },
+      {
+        "userSymbol": "RiusoLib",
+        "libraryId": "1-ogfQYgm7JWNzpnn21eBJYG83Zz0ILxb9k7nxX9BzRjglSmw909jOH2L",
+        "version": "0",
+        "developmentMode": true
+      },
+      {
+        "userSymbol": "GestoreSintassi",
+        "libraryId": "1-hkgjIzpcRTBZSGm9Pg1zWS8oIDeA5rsUMxivERKIxJK3ziyLCU134b0",
+        "version": "24"
+      }
+    ]
+  }
+}
